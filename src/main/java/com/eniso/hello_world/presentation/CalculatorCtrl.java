@@ -10,65 +10,131 @@ import com.eniso.hello_world.service.CalculatorService;
 import javax.faces.bean.ManagedBean;
 
 /**
+ * Calculator Controller for handling calculator operations.
  *
  * @author Houssem
  */
 @ManagedBean
-public class CalculatorCtrl {
-
+public final class CalculatorCtrl {
+    /**
+     * Model instance for storing calculator data.
+     */
     private final Model model = new Model();
+    /**
+     * Service instance for performing calculations.
+     */
     private final CalculatorService service = new CalculatorService();
-
+    /**
+     * Gets the model.
+     *
+     * @return the model instance
+     */
     public Model getModel() {
         return model;
     }
-
-    public void Result() {
-        getModel().setResult(service.result(getModel().getA(), getModel().getB(), getModel().getOperator()));
+    /**
+     * Calculates and sets the result based on the current model values.
+     */
+    public void calculateResult() {
+        final int firstNumber = getModel().getA();
+        final int secondNumber = getModel().getB();
+        final MathematicalOperations operation = getModel().getOperator();
+        final String calculationResult = service.result(
+                firstNumber, secondNumber, operation);
+        getModel().setResult(calculationResult);
     }
-
+    /**
+     * Gets all available mathematical operations.
+     *
+     * @return array of mathematical operations
+     */
     public MathematicalOperations[] getOperations() {
         return MathematicalOperations.values();
     }
-
-    public class Model {
-
+    /**
+     * Model class for storing calculator data.
+     */
+    public static final class Model {
+        /**
+         * First number for calculation.
+         */
         private int a;
+        /**
+         * Second number for calculation.
+         */
         private int b;
-        private MathematicalOperations operator;
-        private String result;
 
+        /**
+         * Mathematical operation to perform.
+         */
+        private MathematicalOperations operator;
+        /**
+         * Result of the calculation.
+         */
+        private String result;
+        /**
+         * Gets the mathematical operator.
+         *
+         * @return the operator
+         */
         public MathematicalOperations getOperator() {
             return operator;
         }
-
-        public void setOperator(MathematicalOperations operator) {
-            this.operator = operator;
+        /**
+         * Sets the mathematical operator.
+         *
+         * @param newOperator the operator to set
+         */
+        public void setOperator(final MathematicalOperations newOperator) {
+            this.operator = newOperator;
         }
-
+        /**
+         * Gets the first number.
+         *
+         * @return the first number
+         */
         public int getA() {
             return a;
         }
-
-        public void setA(int a) {
-            this.a = a;
+        /**
+         * Sets the first number.
+         *
+         * @param newA the first number to set
+         */
+        public void setA(final int newA) {
+            this.a = newA;
         }
-
+        /**
+         * Gets the second number.
+         *
+         * @return the second number
+         */
         public int getB() {
             return b;
         }
-
-        public void setB(int b) {
-            this.b = b;
+        /**
+         * Sets the second number.
+         *
+         * @param newB the second number to set
+         */
+        public void setB(final int newB) {
+            this.b = newB;
         }
-
+        /**
+         * Gets the calculation result.
+         *
+         * @return the result
+         */
         public String getResult() {
             return result;
         }
-
-        public void setResult(String result) {
-            this.result = result;
+        /**
+         * Sets the calculation result.
+         *
+         * @param newResult the result to set
+         */
+        public void setResult(final String newResult) {
+            this.result = newResult;
         }
-
     }
 }
